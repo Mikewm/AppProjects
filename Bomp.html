@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bomp: Boogers on My Phone | Mike Murphy Apps</title>
+  <meta
+    name="description"
+    content="Bomp is a silly pull-and-collect iPhone game with a Dex to fill, a pass-the-phone party mode, and talking results in 23 languages."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: rgba(255,255,255,0.06);
+      --surface-border: rgba(255,255,255,0.1);
+      --primary: #6ea8fe;
+      --primary-strong: #4c8dff;
+      --text: #f5f7ff;
+      --muted: #b4bdd3;
+      --success: #7ee787;
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+      --radius: 24px;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(110,168,254,0.22), transparent 35%),
+        radial-gradient(circle at top right, rgba(126,231,135,0.16), transparent 30%),
+        linear-gradient(180deg, #0b1020 0%, #10182e 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(11, 16, 32, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.1rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #9b7bff);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 10px 25px rgba(76,141,255,0.35);
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: white;
+    }
+
+    .hero {
+      padding: 90px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 26px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 12px var(--success);
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(110,168,254,0.12);
+      border: 1px solid rgba(110,168,254,0.25);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: white;
+      box-shadow: 0 12px 24px rgba(76,141,255,0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+    }
+
+    .phone-shell {
+      width: min(100%, 340px);
+      margin-inline: auto;
+      padding: 14px;
+      border-radius: 46px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    }
+
+    .phone-shell img {
+      border-radius: 34px;
+      width: 100%;
+      height: auto;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature {
+      border-radius: 28px;
+      padding: 30px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-6px);
+      border-color: rgba(110,168,254,0.5);
+    }
+
+    .feature-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: var(--muted);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery figure {
+      border-radius: 28px;
+      padding: 10px;
+    }
+
+    .gallery img {
+      border-radius: 20px;
+      width: 100%;
+      height: auto;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 22px;
+    }
+
+    .fact {
+      padding: 28px;
+      border-radius: var(--radius);
+    }
+
+    .fact h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .fact p {
+      color: var(--muted);
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    footer {
+      padding: 50px 0 70px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.2s ease;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .social-link:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        padding-top: 60px;
+      }
+
+      .hero-grid {
+        gap: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html">
+        <div class="brand-mark">M</div>
+        <span>Mike Murphy Apps</span>
+      </a>
+      <a class="back-link" href="./index.html">← All Apps</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">
+            <span class="dot"></span>
+            iPhone Game • SwiftUI • Free to Play
+          </div>
+
+          <img class="app-icon" src="./icon.png" alt="Bomp app icon" />
+
+          <h1>Bomp: Boogers on My Phone</h1>
+
+          <p>
+            The silliest little game on your phone. Pull it, score it, and collect them all.
+            Simple one-thumb fun with a Dex to fill and a party mode to share.
+          </p>
+
+          <div class="coming-soon-badge">Coming soon to the App Store</div>
+
+          <div class="hero-actions">
+            <a href="./index.html#apps" class="btn btn-primary">← Back to All Apps</a>
+            <a href="#screens" class="btn btn-secondary">See Screenshots</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="phone-shell">
+            <img src="./01_game.jpg" alt="Bomp game screen with a nose and a booger to pull" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>What's in Bomp</h2>
+          <p>Quick to learn, hard to put down, and a little bit gross in the best way.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature glass">
+            <div class="feature-icon">👆</div>
+            <h3>Pull and Score</h3>
+            <p>Tap the nose, pull the booger, and watch your score grow. Your total is saved so you can see it climb over time.</p>
+          </article>
+
+          <article class="feature glass">
+            <div class="feature-icon">🧪</div>
+            <h3>Fill Your Dex</h3>
+            <p>Discover 18 collectible boogers, from Classic Green to the rare ones. Each find is added with its rarity and a running count.</p>
+          </article>
+
+          <article class="feature glass">
+            <div class="feature-icon">🎉</div>
+            <h3>Bomp Party</h3>
+            <p>Pass the phone and take turns over three rounds. Great for road trips, waiting rooms, and family game night.</p>
+          </article>
+
+          <article class="feature glass">
+            <div class="feature-icon">🗣️</div>
+            <h3>Talking Results</h3>
+            <p>Hear your result announced out loud in 23 languages, with voice pitch and speed you can adjust in Settings.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Screenshots</h2>
+        </div>
+
+        <div class="gallery">
+          <figure class="glass"><img src="./01_game.jpg" alt="Pull it. Score it." loading="lazy" /></figure>
+          <figure class="glass"><img src="./02_result.jpg" alt="Every pull is a surprise" loading="lazy" /></figure>
+          <figure class="glass"><img src="./03_dex.jpg" alt="Fill your Dex" loading="lazy" /></figure>
+          <figure class="glass"><img src="./04_party.jpg" alt="Pass it. Party on!" loading="lazy" /></figure>
+          <figure class="glass"><img src="./05_total.jpg" alt="Watch your total grow" loading="lazy" /></figure>
+        </div>
+
+        <div class="tag-row">
+          <span class="tag">SwiftUI</span>
+          <span class="tag">Game</span>
+          <span class="tag">Collectibles</span>
+          <span class="tag">AdMob</span>
+          <span class="tag">StoreKit</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="details">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>At a Glance</h2>
+        </div>
+
+        <div class="facts">
+          <div class="fact glass">
+            <h3>iPhone</h3>
+            <p>Native SwiftUI game built for iPhone.</p>
+          </div>
+
+          <div class="fact glass">
+            <h3>Free</h3>
+            <p>Free to download and play, supported by banner ads.</p>
+          </div>
+
+          <div class="fact glass">
+            <h3>Remove Ads</h3>
+            <p>A one-time in-app purchase takes the ads away for good.</p>
+          </div>
+
+          <div class="fact glass">
+            <h3>23 Languages</h3>
+            <p>Spoken results with adjustable voice pitch and speed.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <a href="./index.html#apps" class="btn btn-primary">← Back to All Apps</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 Mike Murphy Apps • Built with HTML, CSS, and SwiftUI-inspired design.
+      </p>
+
+      <div class="socials">
+        <a class="social-link" href="./index.html">Home</a>
+        <a class="social-link" href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
