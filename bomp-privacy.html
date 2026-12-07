@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bomp Privacy Policy | Mike Murphy Apps</title>
+  <meta
+    name="description"
+    content="Privacy policy for Bomp: Boogers on My Phone, including how Google AdMob and Apple handle advertising, tracking, and purchases."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: rgba(255,255,255,0.06);
+      --surface-border: rgba(255,255,255,0.1);
+      --primary: #6ea8fe;
+      --primary-strong: #4c8dff;
+      --text: #f5f7ff;
+      --muted: #b4bdd3;
+      --success: #7ee787;
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+      --radius: 24px;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(110,168,254,0.22), transparent 35%),
+        radial-gradient(circle at top right, rgba(126,231,135,0.16), transparent 30%),
+        linear-gradient(180deg, #0b1020 0%, #10182e 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(11, 16, 32, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.1rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #9b7bff);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 10px 25px rgba(76,141,255,0.35);
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: white;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: white;
+      box-shadow: 0 12px 24px rgba(76,141,255,0.28);
+    }
+
+    /* ---------- Privacy page ---------- */
+
+    .intro {
+      padding: 70px 0 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 12px var(--success);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+    }
+
+    .policy {
+      display: grid;
+      gap: 24px;
+      padding: 30px 0 80px;
+      max-width: 860px;
+    }
+
+    .policy section {
+      border-radius: 28px;
+      padding: 34px;
+    }
+
+    .policy h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .policy h3 {
+      font-size: 1.05rem;
+      margin: 22px 0 8px;
+    }
+
+    .policy p,
+    .policy li {
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .policy p + p {
+      margin-top: 12px;
+    }
+
+    .policy ul {
+      margin: 10px 0 0 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .policy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .policy a.inline {
+      color: var(--primary);
+      border-bottom: 1px solid rgba(110,168,254,0.4);
+    }
+
+    .policy a.inline:hover {
+      border-bottom-color: var(--primary);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .summary div {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .summary h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .summary p {
+      font-size: 0.95rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 18px;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    th {
+      color: var(--text);
+      font-weight: 600;
+      background: rgba(255,255,255,0.05);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 22px;
+    }
+
+    footer {
+      padding: 50px 0 70px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.2s ease;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .social-link:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 800px) {
+      .intro {
+        padding-top: 50px;
+      }
+
+      .policy section {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html">
+        <div class="brand-mark">M</div>
+        <span>Mike Murphy Apps</span>
+      </a>
+      <a class="back-link" href="./Bomp.html">← Back to Bomp</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <div class="intro">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Privacy Policy
+        </div>
+        <h1>Bomp: Boogers on My Phone</h1>
+        <p class="lead">
+          Bomp has no accounts and no server. Your scores and collection stay on your iPhone.
+          The only data that leaves your device comes from the ads, and this page explains exactly what that is.
+        </p>
+        <p class="updated">Last updated: December 6, 2026</p>
+      </div>
+
+      <div class="policy">
+
+        <section class="glass">
+          <h2>The short version</h2>
+          <div class="summary">
+            <div>
+              <h3>No account needed</h3>
+              <p>You never sign up, log in, or give us your name or email.</p>
+            </div>
+            <div>
+              <h3>Game data stays local</h3>
+              <p>Scores, your Dex, and settings are saved on your device only.</p>
+            </div>
+            <div>
+              <h3>Ads come from Google</h3>
+              <p>Bomp is free and shows banner ads through Google AdMob.</p>
+            </div>
+            <div>
+              <h3>You choose on tracking</h3>
+              <p>iOS asks your permission before ads can use your advertising ID.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass">
+          <h2>What stays on your device</h2>
+          <p>
+            Bomp saves a few things locally so the game works between sessions: your total score,
+            the boogers you have collected in your Dex, and your voice settings (language, pitch, and speed).
+            This information is never sent to us. It is stored in the app's private storage on your iPhone
+            and is removed when you delete the app.
+          </p>
+          <p>
+            Bomp is made by Mike Murphy, an independent developer. We do not run a server, and we do not
+            collect, store, or sell personal information about you.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Ads and Google AdMob</h2>
+          <p>
+            Bomp is free to play and shows banner ads on the Dex and Settings screens. These ads are provided by
+            <strong>Google AdMob</strong> through the Google Mobile Ads SDK. When an ad loads, Google may
+            collect certain information from your device. We do not receive or control this data.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data Google may collect</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Device identifier</strong>, such as the advertising identifier (IDFA) if you allow it</td>
+                  <td>Showing and measuring ads, including personalized ads, and analytics</td>
+                </tr>
+                <tr>
+                  <td><strong>Approximate location</strong>, derived from your IP address</td>
+                  <td>Choosing relevant ads and preventing fraud</td>
+                </tr>
+                <tr>
+                  <td><strong>Ad and interaction data</strong>, such as ads shown and ad taps</td>
+                  <td>Measuring how ads perform and powering ad features</td>
+                </tr>
+                <tr>
+                  <td><strong>Crash and performance data</strong>, such as app launch time and crash logs</td>
+                  <td>Diagnosing problems and improving the ad service</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="margin-top:16px;">
+            How Google uses this information is described in the
+            <a class="inline" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>
+            and in
+            <a class="inline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Tracking and your choices (Apple)</h2>
+          <p>
+            Apple requires apps to ask permission before using your advertising identifier to track you across
+            other companies' apps and websites. When you first open Bomp, iOS shows a prompt asking whether you
+            allow tracking. You can choose either option and still play Bomp.
+          </p>
+          <ul>
+            <li><strong>Allow:</strong> ads may be more relevant to you.</li>
+            <li><strong>Ask App Not to Track:</strong> you still see ads, but they are not personalized using your advertising ID.</li>
+            <li><strong>Change your mind anytime:</strong> go to <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong> on your iPhone and switch Bomp on or off.</li>
+            <li><strong>Remove ads completely:</strong> buy Remove Ads inside the app (see below).</li>
+          </ul>
+          <p>
+            Bomp's App Store listing includes Apple's privacy details (the "nutrition label"),
+            which match this policy. Apple's own handling of data is described in the
+            <a class="inline" href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Purchases</h2>
+          <p>
+            Bomp offers one optional one-time purchase, <strong>Remove Ads</strong>. It is processed entirely by
+            Apple through the App Store. We never see or store your payment details, Apple ID, or billing information.
+            Bomp only learns, on your device, whether the purchase has been made so it can hide the ads.
+            You can restore a previous purchase in the app at any time.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Voice and sound</h2>
+          <p>
+            Bomp speaks your results out loud using the voices built into iOS. The speech is generated on your
+            device. Bomp does not use your microphone, does not record audio, and does not ask for access to your
+            camera, contacts, photos, or precise location.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Children</h2>
+          <p>
+            Bomp is a light-hearted game, but it is not directed at children under 13, and we do not knowingly
+            collect personal information from children. If you are a parent or guardian and have a concern,
+            please contact us using the address below.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Deleting your data</h2>
+          <p>
+            Because Bomp keeps your game data only on your device, deleting the app removes it.
+            You can also clear your collection from the Dex screen using the reset button.
+            For data held by Google through ads, use your device's tracking settings above and the controls
+            described in Google's privacy policy.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Changes to this policy</h2>
+          <p>
+            If Bomp changes in a way that affects your privacy, such as adding a new feature or service,
+            we will update this page and the date at the top. Please check back occasionally.
+          </p>
+        </section>
+
+        <section class="glass">
+          <h2>Contact</h2>
+          <p>
+            Questions about this policy? Email
+            <a class="inline" href="mailto:mikewm2015@icloud.com">mikewm2015@icloud.com</a>.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Mike Murphy Apps</p>
+
+      <div class="socials">
+        <a class="social-link" href="./index.html">Home</a>
+        <a class="social-link" href="./Bomp.html">Bomp</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
